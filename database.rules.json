@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "questions": {
+      ".read": true,
+      "$questionId": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['text', 'votes', 'createdAt'])",
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 280",
+          ".write": "!data.exists()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()",
+          ".write": "!data.exists()"
+        },
+        "votes": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 0) || (data.exists() && newData.val() === data.val() + 1))"
+        },
+        "voters": {
+          "$voterId": {
+            ".validate": "newData.val() === true",
+            ".write": "!data.exists()"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

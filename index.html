@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أسئلة الورشة | منظمة سورس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #e86900;
+      --orange-dark: #d95f00;
+      --peach: #ffe5cc;
+      --cream: #fbf7f2;
+      --card: #ffffff;
+      --sand: #f1e6da;
+      --line: #e6e1db;
+      --text: #1f1f1f;
+      --body: #4a433d;
+      --muted: #8a7f75;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(760px, calc(100% - 1.5rem));
+      margin: 0 auto;
+      padding: 1.4rem 0 2.5rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--body);
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.3;
+    }
+
+    .lead {
+      color: var(--body);
+      margin: 0.35rem 0 1.1rem;
+    }
+
+    .panel, .question {
+      background: var(--card);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+    }
+
+    .panel {
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-top: 4px solid var(--orange);
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .composer {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    textarea {
+      flex: 1;
+      min-height: 84px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      font: inherit;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    textarea:focus, button:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      padding: 0.7rem 1.15rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .hint, .status, .empty, .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hint { margin-top: 0.45rem; }
+
+    .status {
+      min-height: 1.4rem;
+      margin-top: 0.35rem;
+      color: var(--orange-dark);
+    }
+
+    .setup {
+      background: var(--peach);
+      color: var(--orange-dark);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin: 0.4rem 0 0.7rem;
+    }
+
+    h2 { font-size: 1.2rem; }
+
+    .question {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .question p {
+      flex: 1;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .vote {
+      min-width: 74px;
+      background: var(--peach);
+      color: var(--orange-dark);
+    }
+
+    .vote.voted {
+      background: var(--sand);
+      color: var(--body);
+    }
+
+    .count {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    footer {
+      width: 100%;
+      margin-top: 1.4rem;
+      text-align: center;
+      color: var(--white);
+      background: var(--orange);
+      padding: 0.9rem 1rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .composer { flex-direction: column; }
+      button { width: 100%; }
+      .question { flex-direction: column; align-items: stretch; }
+      .vote { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="assets/logo.png" alt="شعار منظمة سورس" />
+      <div class="brand">
+        <strong>منظمة سورس</strong>
+        <small>Source Organization</small>
+      </div>
+    </header>
+
+    <h1>أسئلة الورشة المباشرة</h1>
+    <p class="lead">اكتب سؤالك، وصوّت للأسئلة التي تريد سماع إجابتها. القائمة تتحدث مباشرة وتترتب حسب عدد الأصوات.</p>
+
+    <form id="ask-form" class="panel">
+      <label for="question">سؤالك</label>
+      <div class="composer">
+        <textarea id="question" maxlength="280" placeholder="اكتب سؤالك هنا..." required></textarea>
+        <button id="submit" type="submit">إرسال السؤال</button>
+      </div>
+      <p class="hint">الحد الأقصى 280 حرفًا. يمكن لكل جهاز التصويت مرة واحدة لكل سؤال.</p>
+      <p id="status" class="status" role="status"></p>
+    </form>
+
+    <div class="list-head">
+      <h2>الأسئلة</h2>
+      <span id="total" class="meta">0 سؤال</span>
+    </div>
+    <div id="list"></div>
+    <p id="empty" class="empty">لا توجد أسئلة بعد. كن أول من يسأل.</p>
+  </div>
+
+  <footer>منظمة سورس · أسئلة الورشة المباشرة</footer>
+
+  <script>
+    const databaseURL = "https://qa-workshop-4cafb-default-rtdb.firebaseio.com";
+
+    const form = document.getElementById("ask-form");
+    const input = document.getElementById("question");
+    const submitBtn = document.getElementById("submit");
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("list");
+    const emptyEl = document.getElementById("empty");
+    const totalEl = document.getElementById("total");
+
+    const voterId = getVoterId();
+    let questions = {};
+
+    listenForQuestions();
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) {
+        statusEl.textContent = "اكتب سؤالًا قبل الإرسال.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "جارٍ إرسال السؤال...";
+      try {
+        const response = await fetch(`${databaseURL}/questions.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text,
+            votes: 0,
+            createdAt: Date.now(),
+          }),
+        });
+        if (!response.ok) throw new Error("submit failed");
+        input.value = "";
+        statusEl.textContent = "تم إرسال السؤال.";
+      } catch (error) {
+        statusEl.textContent = "تعذر إرسال السؤال. تحقق من قواعد قاعدة البيانات.";
+        console.error(error);
+      } finally {
+        submitBtn.disabled = false;
+        input.focus();
+      }
+    });
+
+    function listenForQuestions() {
+      const source = new EventSource(`${databaseURL}/questions.json`);
+
+      source.addEventListener("put", (event) => {
+        const payload = JSON.parse(event.data);
+        applyPut(payload.path, payload.data);
+        renderFromState();
+      });
+
+      source.addEventListener("patch", (event) => {
+        const payload = JSON.parse(event.data);
+        applyPatch(payload.path, payload.data);
+        renderFromState();
+      });
+
+      source.onerror = () => {
+        statusEl.textContent = "انقطع الاتصال بقاعدة البيانات، وتتم إعادة المحاولة تلقائيًا.";
+      };
+    }
+
+    function applyPut(path, data) {
+      if (path === "/") {
+        questions = data || {};
+        return;
+      }
+      setAtPath(questions, path, data);
+    }
+
+    function applyPatch(path, data) {
+      const target = path === "/" ? questions : getAtPath(questions, path, true);
+      Object.assign(target, data || {});
+    }
+
+    function getAtPath(root, path, createMissing) {
+      return path.split("/").filter(Boolean).reduce((node, key) => {
+        if ((node[key] === undefined || node[key] === null) && createMissing) node[key] = {};
+        return node[key];
+      }, root);
+    }
+
+    function setAtPath(root, path, value) {
+      const parts = path.split("/").filter(Boolean);
+      const last = parts.pop();
+      const parent = parts.reduce((node, key) => {
+        if (!node[key] || typeof node[key] !== "object") node[key] = {};
+        return node[key];
+      }, root);
+      if (value === null) delete parent[last];
+      else parent[last] = value;
+    }
+
+    function renderFromState() {
+      const items = Object.entries(questions || {}).map(([id, value]) => ({
+        id,
+        text: String((value && value.text) || ""),
+        votes: Number((value && value.votes) || 0),
+        createdAt: Number((value && value.createdAt) || 0),
+      })).filter((item) => item.text);
+
+      items.sort((a, b) => b.votes - a.votes || a.createdAt - b.createdAt);
+      renderQuestions(items);
+      if (statusEl.textContent.includes("انقطع الاتصال")) statusEl.textContent = "";
+    }
+
+    function renderQuestions(items) {
+      listEl.innerHTML = "";
+      totalEl.textContent = items.length === 1 ? "سؤال واحد" : `${items.length} أسئلة`;
+      emptyEl.hidden = items.length > 0;
+
+      for (const item of items) {
+        const voted = hasVoted(item.id);
+        const card = document.createElement("article");
+        card.className = "question";
+
+        const text = document.createElement("p");
+        text.textContent = item.text;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = voted ? "vote voted" : "vote";
+        button.disabled = voted;
+        button.innerHTML = `<span class="count">${item.votes}</span>${voted ? "تم التصويت" : "تصويت"}`;
+        button.addEventListener("click", () => upvote(item.id, button));
+
+        card.append(text, button);
+        listEl.append(card);
+      }
+    }
+
+    async function upvote(id, button) {
+      if (hasVoted(id)) return;
+      button.disabled = true;
+      try {
+        await incrementVotes(id);
+        markVoted(id);
+        renderFromState();
+        await fetch(`${databaseURL}/questions/${id}/voters/${voterId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: "true",
+        });
+      } catch (error) {
+        button.disabled = false;
+        statusEl.textContent = "تعذر تسجيل التصويت. حاول مرة أخرى.";
+        console.error(error);
+      }
+    }
+
+    async function incrementVotes(id) {
+      const url = `${databaseURL}/questions/${id}/votes.json`;
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const currentResponse = await fetch(url, { headers: { "X-Firebase-ETag": "true" } });
+        if (!currentResponse.ok) throw new Error("vote read failed");
+        const etag = currentResponse.headers.get("ETag");
+        const current = Number(await currentResponse.json()) || 0;
+        const headers = { "Content-Type": "application/json" };
+        if (etag) headers["if-match"] = etag;
+        const writeResponse = await fetch(url, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(current + 1),
+        });
+        if (writeResponse.status === 412) continue;
+        if (!writeResponse.ok) throw new Error("vote write failed");
+        return;
+      }
+      throw new Error("vote conflict");
+    }
+
+    function getVoterId() {
+      const key = "source-qa-voter-id";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    function hasVoted(id) {
+      return localStorage.getItem(`source-qa-voted-${id}`) === "1";
+    }
+
+    function markVoted(id) {
+      localStorage.setItem(`source-qa-voted-${id}`, "1");
+    }
+  </script>
+</body>
+</html>
